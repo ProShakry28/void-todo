@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Void — Minimal Todo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">●</span>
+      <h1>Void</h1>
+    </div>
+    <nav class="tabs">
+      <button class="tab active" data-view="tasks">Tasks</button>
+      <button class="tab" data-view="countdowns">Countdowns</button>
+      <button class="tab" data-view="calendar">Calendar</button>
+    </nav>
+    <div class="topbar-actions">
+  <a href="https://github.com/ProShakry28" target="_blank" rel="noopener noreferrer" class="icon-btn gh-btn" title="View on GitHub">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+    </svg>
+  </a>
+  <button id="themeToggle" class="icon-btn" title="Toggle theme">◐</button>
+</div>
+  </header>
+
+  <main class="container">
+    <section id="view-tasks" class="view active">
+      <div class="view-header">
+        <h2>Tasks</h2>
+        <button id="addMainTaskBtn" class="btn btn-primary">+ New Task</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <div id="emptyState" class="empty-state">
+        <p>No tasks yet. Create one to begin.</p>
+      </div>
+    </section>
+
+    <section id="view-countdowns" class="view">
+      <div class="view-header">
+        <h2>Countdowns</h2>
+        <p class="hint">Double-click a countdown to reveal subtasks.</p>
+      </div>
+      <div id="countdownList" class="countdown-list"></div>
+      <div id="countdownEmpty" class="empty-state">
+        <p>No deadlines set.</p>
+      </div>
+    </section>
+
+    <section id="view-calendar" class="view">
+      <div class="view-header">
+        <button id="prevMonth" class="icon-btn">‹</button>
+        <h2 id="calendarTitle">December 2026</h2>
+        <button id="nextMonth" class="icon-btn">›</button>
+      </div>
+      <p class="hint" style="margin-bottom:16px;">Tip: double-click any day to add a task.</p>
+      <div id="calendarGrid" class="calendar-grid"></div>
+      <div id="dayDetails" class="day-details hidden"></div>
+    </section>
+  </main>
+
+  <!-- TASK MODAL -->
+  <div id="taskModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">New Task</h3>
+        <button class="icon-btn modal-close">×</button>
+      </div>
+      <form id="taskForm">
+        <label>
+          <span>Title</span>
+          <input type="text" id="taskTitle" required placeholder="What needs doing?" />
+        </label>
+        <label>
+          <span>Description</span>
+          <textarea id="taskDescription" rows="3" placeholder="Optional details..."></textarea>
+        </label>
+        <label>
+          <span>Deadline</span>
+          <input type="datetime-local" id="taskDeadline" />
+        </label>
+        <label>
+          <span>Priority</span>
+          <div class="priority-picker" id="priorityPicker">
+            <button type="button" data-priority="none" class="priority-opt active">
+              <span class="priority-dot none-dot"></span>None
+            </button>
+            <button type="button" data-priority="low" class="priority-opt">
+              <span class="priority-dot low-dot"></span>Low
+            </button>
+            <button type="button" data-priority="medium" class="priority-opt">
+              <span class="priority-dot medium-dot"></span>Medium
+            </button>
+            <button type="button" data-priority="high" class="priority-opt">
+              <span class="priority-dot high-dot"></span>High
+            </button>
+          </div>
+        </label>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost modal-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL -->
+  <div id="confirmModal" class="modal hidden">
+    <div class="modal-content modal-small">
+      <div class="modal-header">
+        <h3 id="confirmTitle">Confirm</h3>
+      </div>
+      <p id="confirmMessage" class="confirm-message"></p>
+      <div class="modal-actions">
+        <button id="confirmCancel" class="btn btn-ghost">Cancel</button>
+        <button id="confirmOk" class="btn btn-danger">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
